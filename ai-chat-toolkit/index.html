@@ -53,8 +53,16 @@ use, with your existing session where the site requires one.</p>
 <td>The name, instructions, model key, thinking level and web-search preference you wrote.</td>
 </tr>
 <tr>
-<td>Folders and prompt collections</td>
-<td>The names, nesting and auto-file rules you created.</td>
+<td>Folders</td>
+<td>The folder names, nesting and colours you created for your shelf of saved chats.</td>
+</tr>
+<tr>
+<td>Saved chats</td>
+<td>The title, address and site of each chat you kept, and which folder it sits in. Kept on this device; opening one is an ordinary visit to that address.</td>
+</tr>
+<tr>
+<td>Prompt collections</td>
+<td>The collection names, nesting and auto-file rules you created.</td>
 </tr>
 <tr>
 <td>Prompts</td>
@@ -66,7 +74,7 @@ use, with your existing session where the site requires one.</p>
 </tr>
 <tr>
 <td>Chat filings (legacy, no longer written)</td>
-<td>Older builds remembered which conversations were filed into which toolkit chat folder. Chats now file as ordinary browser bookmarks instead; leftover filing entries sit unread in local storage and are never transmitted.</td>
+<td>Older builds remembered which conversations were filed into which toolkit chat folder. Those entries are superseded by the saved-chat shelf above; leftover filing entries sit unread in local storage and are never transmitted.</td>
 </tr>
 <tr>
 <td>Tracked tasks and run history</td>
@@ -81,12 +89,16 @@ use, with your existing session where the site requires one.</p>
 <td>A prepared handoff — up to 12,000 characters of the conversation — carried to the chat site you chose; a receiving page can claim it within 10 minutes.</td>
 </tr>
 <tr>
+<td>Broadcasts</td>
+<td>The prompt, the sites and the counts you chose, and which tab each chat was opened in — deleted when the five-minute broadcast window expires. If the browser is closed or asleep, it deletes the data when the extension next runs. The messages go to the sites you picked, with your own signed-in session, exactly as if you had typed them.</td>
+</tr>
+<tr>
 <td>Usage counters</td>
 <td>Per-site, per-day counts of staged sends and dressed characters, shown on the launcher badge.</td>
 </tr>
 <tr>
 <td>Starred turns</td>
-<td>Which turns of a conversation you starred on the rail.</td>
+<td>Which turns of a conversation you starred on the rail, plus the first 60 characters of the text of each starred turn, so a star can follow a turn that moved. Both stay on this device.</td>
 </tr>
 <tr>
 <td>Sidebar layout</td>
@@ -112,7 +124,7 @@ you asked for:</p>
 <li>the site's own controls — the model picker, the thinking-level menu, the
 send and stop buttons — so a profile can set them as if you had clicked.</li>
 <li>whether a reply is still running on the page (the site's stop control or
-its progress indicator), and the chat's title, so the Folders tab can list
+its progress indicator), and the chat's title, so the History tab can list
 it. The toolkit inspects the newest reply locally to identify error messages.</li>
 <li>the last thing you asked in the chat, when a failed run is retried: the
 prompt is read back from the conversation so the same message can be
@@ -128,14 +140,9 @@ history, passwords or cookies.</p>
 your selected profile. Profile instructions and prompts you put into a
 composer go to that chat provider when sent. You can configure a saved
 prompt to send when you run it or choose to send it yourself.</p>
-<p>On ChatGPT, the bulk chat manager offers <strong>Archive</strong>, <strong>Pin</strong> and <strong>Hide</strong>
-(or &quot;Delete&quot;, the button the panel labels with what the site does) on the
-conversations it lists. Choosing them and pressing the button sends the same
-request the site itself would, with your own signed-in session: <code>is_archived</code>,
-<code>is_starred</code> or <code>is_visible</code> on the conversation you selected. Nothing is
-written until you select a chat and press the button. The result is reported
-per chat.</p>
-<p>A re-prompt, pressed on a stuck chat in the Folders tab, types one fixed
+<p>The Folders tab saves links to chats on this device. You can also save a
+chat as a browser bookmark. Prompts are saved in the prompt library.</p>
+<p>A re-prompt, pressed on a stuck chat in the History tab, types one fixed
 sentence into that chat's own message box and sends it, after stopping the
 stuck reply where the site has a stop control. It never writes over a draft
 you left there. The sentence is visible in the chat like any message you send.</p>
@@ -148,6 +155,13 @@ a failure that will not get better on its own — a quota, a rate limit or an
 expired sign-in is reported to you instead. It never sends over a draft you
 left in the message box, and never sends while a reply is still running. You
 can also press <strong>Retry</strong> on the card yourself, which is not capped.</p>
+<p>A broadcast is a macro that opens the number of new chats you set for each
+site and sends the same prompt to each using your signed-in session. The
+extension schedules the sends two and a half seconds apart. You can run the
+macro from the Macros tab or its keyboard shortcut. If <strong>Ask me before it
+opens chats</strong> is on, the extension waits for you to confirm. Each send
+requires the original new-chat destination, an empty composer and no reply
+in progress. The chats it opens are tracked like any other run.</p>
 <p>It requests the browser's bookmark tree to identify folders. The browser
 provides the full tree, including bookmark URLs, but the toolkit uses,
 returns and stores only folder metadata (id, title, parent id and path) for
@@ -184,12 +198,16 @@ and partial results are identified in the export.</p>
 <td>The &quot;Save selection as prompt&quot; right-click item. The highlighted text is saved to your prompt library using its current storage setting.</td>
 </tr>
 <tr>
+<td><code>alarms</code></td>
+<td>Delete expired broadcast data even when the extension background is idle.</td>
+</tr>
+<tr>
 <td>Host access to the supported AI chat sites</td>
 <td>The content script that renders the panel has to run on those pages.</td>
 </tr>
 </tbody>
 </table>
-<p>There is no <code>tabs</code>, <code>scripting</code>, <code>downloads</code>, <code>alarms</code>, <code>cookies</code>,
+<p>There is no <code>tabs</code>, <code>scripting</code>, <code>downloads</code>, <code>cookies</code>,
 <code>history</code>, <code>identity</code> or <code>oauth2</code>. Exports are saved with a
 blob URL and a synthetic click, which needs no permission.</p>
 <h2>Contact</h2>
