@@ -32,7 +32,8 @@
 <p><strong>AI Chat Toolkit stores your data in your browser by default.</strong></p>
 <p>The extension has no server, no account, no analytics, no telemetry and no
 licence check. It interacts with supported AI chat sites in the tabs you
-use, with your existing session where the site requires one.</p>
+use, with your existing session where the site requires one. It runs in
+regular browsing windows.</p>
 <h2>What is stored, and where</h2>
 <p>Extension data is stored locally by default, in your own browser, in
 <code>chrome.storage.local</code> under the extension's own origin:</p>
@@ -146,8 +147,11 @@ history, passwords or cookies.</p>
 <h2>What is written back, and when</h2>
 <p>The toolkit can change the model and other chat controls as part of applying
 your selected profile. Profile instructions and prompts you put into a
-composer go to that chat provider when sent. You can configure a saved
-prompt to send when you run it or choose to send it yourself.</p>
+composer go to that chat provider when sent. A cross-chat handoff places the
+previewed conversation excerpt and its source link in the new chat's
+composer. The chosen provider gets that excerpt when you send the message.
+You can configure a saved prompt to send when you run it or choose to send
+it yourself.</p>
 <p>The Folders tab saves links to chats on this device. You can also save a
 chat as a browser bookmark. Prompts are saved in the prompt library.</p>
 <p>A re-prompt, pressed on a stuck chat in the History tab, types one fixed
@@ -157,7 +161,8 @@ you left there. The sentence is visible in the chat like any message you send.</
 <p>A failed run is tried again on its own: the extension sends your own prompt
 a second time, the same message you sent first, read back from the
 conversation. It does this for an eligible run that produced no usable answer,
-while <strong>Run a failed prompt again on its own</strong> is on in Settings. The bounds
+after you enable <strong>Run a failed prompt again on its own</strong> in
+Settings or the setup wizard (off by default). The bounds
 are fixed: at most three retries a run, fifteen seconds apart, and never for
 a failure that will not get better on its own — a quota, a rate limit or an
 expired sign-in is reported to you instead. It never sends over a draft you
@@ -182,6 +187,8 @@ servers or advertising services. The audit bridge is included only in a
 dedicated maintainer build for disposable browser profiles.</p>
 <p>The extension reads conversation data from ChatGPT's own API with your
 existing ChatGPT session to support history, exports and message dates.
+For authenticated requests it reads the session token from ChatGPT and uses
+it only to authorize requests to ChatGPT. It does not persist that token.
 History reads use a fixed page and time budget. A rate limit ends the read,
 and partial results are identified in the export.</p>
 <h2>Permissions, and why each one exists</h2>
